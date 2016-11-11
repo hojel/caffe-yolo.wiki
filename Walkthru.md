@@ -43,13 +43,17 @@ cd $CAFFE_ROOT
 cd $CAFFE_ROOT
 ./scripts/download_model_binary.py ./models/bvlc_reference_caffenet
 # make pycaffe
-# python python/classify.py --model_def ./models/bvlc_reference_caffenet/deploy.prototxt --pretrained_model ./models/bvlc_reference_caffenet/bvlc_reference_caffenet.caffemodel --print_results ./examples/images/cat.jpg foo
+python python/classify.py --model_def ./models/bvlc_reference_caffenet/deploy.prototxt --pretrained_model ./models/bvlc_reference_caffenet/bvlc_reference_caffenet.caffemodel --print_results ./examples/images/cat.jpg foo
 ```
 
 #### Dataset Preparation
 
 
 ## Own Data Set
+
+> http://www.image-net.org
+
+> http://host.robots.ox.ac.uk:8080/pascal/VOC/
 
 > https://www.cityscapes-dataset.com
 
