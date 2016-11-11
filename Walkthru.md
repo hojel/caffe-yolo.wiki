@@ -35,7 +35,8 @@ cd $CAFFE_ROOT
 ## CaffeNet
 
 [Tutorial](http://caffe.berkeleyvision.org/gathered/examples/imagenet.html)
-[iPython](https://github.com/BVLC/caffe/blob/master/examples/00-classification.ipynb)
+
+[Classification](https://github.com/BVLC/caffe/blob/master/examples/00-classification.ipynb)
 
 #### Run with Pre-trained Model
 
