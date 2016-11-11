@@ -8,6 +8,10 @@
 
 > http://www.yeahkun.com/2016/09/06/object-detection-you-only-look-once-caffe-shi-xian/
 
+> https://github.com/yeahkun/caffe-yolo
+
+> https://github.com/xingwangsfu/caffe-yolo
+
 ## Usage
 
 ### Data preparation
