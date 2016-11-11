@@ -1,0 +1,56 @@
+## Installation
+
+* [Nvidia GPU](https://yangcha.github.io/GTX-1080/)
+
+## LeNet
+
+[Tutorial](http://caffe.berkeleyvision.org/gathered/examples/mnist.html)
+
+#### Dataset Preparation
+
+```Shell
+cd $CAFFE_ROOT
+./data/mnist/get_mnist.sh
+./examples/mnist/create_mnist.sh
+```
+
+output: `./examples/mnist/mnist_[train|test]_lmdb`
+
+#### Training
+
+```Shell
+cd $CAFFE_ROOT
+./examples/mnist/train_lenet.sh
+```
+
+output: `./examples/mnist/lenet_iter_*.[caffemodel|solverstate]`
+
+#### Test
+
+```Shell
+cd $CAFFE_ROOT
+./build/tools/caffe test -model ./examples/mnist/lenet_train_test.prototxt -weights ./examples/mnist/lenet_iter_10000.caffemodel
+```
+
+## CaffeNet
+
+[Tutorial](http://caffe.berkeleyvision.org/gathered/examples/imagenet.html)
+[iPython](https://github.com/BVLC/caffe/blob/master/examples/00-classification.ipynb)
+
+#### Run with Pre-trained Model
+
+```Shell
+cd $CAFFE_ROOT
+./scripts/download_model_binary.py ./models/bvlc_reference_caffenet
+# make pycaffe
+# python python/classify.py --model_def ./models/bvlc_reference_caffenet/deploy.prototxt --pretrained_model ./models/bvlc_reference_caffenet/bvlc_reference_caffenet.caffemodel --print_results ./examples/images/cat.jpg foo
+```
+
+#### Dataset Preparation
+
+
+## Own Data Set
+
+> https://www.cityscapes-dataset.com
+
+> https://www.mpi-inf.mpg.de/departments/computer-vision-and-multimodal-computing/research/object-recognition-and-scene-understanding/monocular-scene-understanding-from-moving-platforms/
