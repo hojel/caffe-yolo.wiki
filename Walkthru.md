@@ -19,7 +19,6 @@ output: `./examples/mnist/mnist_[train|test]_lmdb`
 #### Training
 
 ```Shell
-cd $CAFFE_ROOT
 ./examples/mnist/train_lenet.sh
 ```
 
@@ -28,7 +27,6 @@ output: `./examples/mnist/lenet_iter_*.[caffemodel|solverstate]`
 #### Test
 
 ```Shell
-cd $CAFFE_ROOT
 ./build/tools/caffe test -model ./examples/mnist/lenet_train_test.prototxt -weights ./examples/mnist/lenet_iter_10000.caffemodel
 ```
 
@@ -49,10 +47,24 @@ python python/classify.py --model_def ./models/bvlc_reference_caffenet/deploy.pr
 ```
 
 #### Dataset Preparation
+
 ```Shell
 # ./data/ilsvrc12/get_ilsvrc_aux.sh
 ./examples/imagenet/make_imagenet_mean.sh
+```
+
+output: `./data/ilsvrc12/imagenet_mean.binaryproto`
+
+#### Training
+
+```Shell
 ./build/tools/caffe train --solver=models/bvlc_reference_caffenet/solver.prototxt
+```
+
+#### Test
+
+```Shell
+./build/tools/caffe test -model ./models/bvlc_reference_caffenet/train_val.prototxt -weights ./models/bvlc_reference_caffenet/bvlc_reference_caffenet.caffemodel
 ```
 
 ## Own Data Set
