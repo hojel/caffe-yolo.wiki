@@ -50,10 +50,12 @@ python python/classify.py --model_def ./models/bvlc_reference_caffenet/deploy.pr
 
 ```Shell
 # ./data/ilsvrc12/get_ilsvrc_aux.sh
-./examples/imagenet/make_imagenet_mean.sh
+# modify ./examples/imagenet/create_imagenet.sh
+./examples/imagenet/create_imagenet.sh
+# ./examples/imagenet/make_imagenet_mean.sh
 ```
 
-output: `./data/ilsvrc12/imagenet_mean.binaryproto`
+output: `./examples/imagenet/ilsvrc12_[train|val]_leveldb`
 
 #### Training
 
@@ -65,6 +67,22 @@ output: `./data/ilsvrc12/imagenet_mean.binaryproto`
 
 ```Shell
 ./build/tools/caffe test -model ./models/bvlc_reference_caffenet/train_val.prototxt -weights ./models/bvlc_reference_caffenet/bvlc_reference_caffenet.caffemodel
+```
+
+## DarkNet
+
+> [Home](http://pjreddie.com/darknet/)
+
+#### Prepare pretrained model
+
+```Shell
+python python/create_darknet_caffemodel.py -m examples/darknet/deploy.prototxt -w darknet.weights -o examples/darknet/darknet.caffemodel -c
+```
+
+#### Test
+
+```Shell
+./build/tools/caffe test -model examples/darknet/deploy.prototxt -weights examples/darknet/darknet.caffemodel
 ```
 
 ## Own Data Set
