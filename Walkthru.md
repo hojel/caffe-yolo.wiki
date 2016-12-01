@@ -76,7 +76,15 @@ output: `./examples/imagenet/ilsvrc12_[train|val]_leveldb`
 #### Prepare pretrained model
 
 ```Shell
-python python/create_darknet_caffemodel.py -m examples/darknet/deploy.prototxt -w darknet.weights -o examples/darknet/darknet.caffemodel -c
+python python/create_darknet_caffemodel.py -m examples/darknet/deploy.prototxt -w darknet.weights -o examples/darknet/darknet.conv.caffemodel
+```
+This model was trained by using ILSVRC2013 dataset which has different labels to ILSVRC2012.
+Darknet also assumes [0..1] RGB input, not [0..255] BGR with mean subtraction in Caffe.
+
+#### Training
+
+```Shell
+./build/tools/caffe train --solver=examples/darknet/quick_solver.prototxt --weights examples/darknet.conv.caffemodel
 ```
 
 #### Test
